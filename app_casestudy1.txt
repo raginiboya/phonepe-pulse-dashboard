@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -10,7 +11,7 @@ import mysql.connector
 connection = mysql.connector.connect(
     host="localhost",
     user="root",
-    password="720767",
+    password=os.environ["PHONEPE_DB_PASSWORD"],
     database="phonepe"
 )
 

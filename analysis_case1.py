@@ -1,3 +1,4 @@
+import os
 import matplotlib
 matplotlib.use('TkAgg')  # ensures charts pop up on Windows
 
@@ -12,7 +13,7 @@ import mysql.connector
 connection = mysql.connector.connect(
     host="localhost",
     user="root",
-    password="720767",
+    password=os.environ["PHONEPE_DB_PASSWORD"],
     database="phonepe"
 )
 

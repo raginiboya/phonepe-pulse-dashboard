@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import pandas as pd
 import mysql.connector
@@ -11,7 +12,7 @@ st.set_page_config(page_title="PhonePe Pulse Dashboard", layout="wide")
 connection = mysql.connector.connect(
     host="localhost",
     user="root",
-    password="720767",
+    password=os.environ["PHONEPE_DB_PASSWORD"],
     database="phonepe"
 )
 
