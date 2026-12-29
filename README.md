@@ -127,7 +127,48 @@ The PhonePe Pulse dashboard provides an interactive platform to explore digital 
 
 ### Home Page
 
-![Dashboard Home](dashboard_home.png)
+_Dashboard screenshot to be added._
+
+---
+
+## ▶️ Setup and Run
+
+1. Clone the repository and install dependencies:
+
+   ```bash
+   git clone https://github.com/raginiboya/phonepe-pulse-dashboard.git
+   cd phonepe-pulse-dashboard
+   pip install -r requirements.txt
+   ```
+
+2. Install MySQL and create the database used by the scripts:
+
+   ```sql
+   CREATE DATABASE phonepe;
+   ```
+
+3. Download the PhonePe Pulse dataset from the official repository (https://github.com/PhonePe/pulse) into the `data/` folder, then run the `extract_*.py` scripts to load the aggregated, map, and top transaction/user/insurance tables into MySQL.
+
+4. Set your MySQL password as an environment variable (the code reads it from `PHONEPE_DB_PASSWORD`; never hardcode it):
+
+   ```bash
+   # macOS/Linux
+   export PHONEPE_DB_PASSWORD="your-mysql-password"
+   # Windows PowerShell
+   $env:PHONEPE_DB_PASSWORD="your-mysql-password"
+   ```
+
+5. Start the dashboard:
+
+   ```bash
+   streamlit run phonepe_dashboard.py
+   ```
+
+## 🙏 Data Source & Attribution
+
+The raw data comes from the official [PhonePe Pulse](https://github.com/PhonePe/pulse) open dataset, and any upstream data/LICENSE files in this repository belong to that project. The extraction scripts, SQL analysis, case studies, and Streamlit/Plotly dashboard in this repository are my own work built on top of that dataset.
+
+---
 
 ### 👩‍💻 Author
 
